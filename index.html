@@ -1,17 +1,230 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Inspektor Denah galeri &amp; Koleksi Museum</title>
-    <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspektor Denah Galeri &amp; Koleksi Museum</title>
+    <link rel="stylesheet" href="./styles.css">
   </head>
   <body>
-    <header>
-      <h1>Inspektor Denah Galeri &amp; Koleksi Museum</h1>
+    <header class="c-site-header">
+      <div class="o-container">
+        <h1>Inspektor Denah Galeri &amp; Koleksi Museum</h1>
+        <p class="c-site-subtitle">
+          Pilih sayap galeri pada denah, saring artefak berdasarkan era serta
+          medium, lalu buka detail koleksi.
+        </p>
+      </div>
     </header>
-    <main>
-      <p>Linkungan kerja berhasil dibuat.</p>
+    <main class="o-container o-museum-layout">
+      <section class="c-floorplan-section">
+        <h2 id="floorplan-heading">Denah Sayap Galeri</h2>
+        <p class="c-section-hint">
+          Pilih satu sayap untuk menyaring koleksi, atau klik ulang untuk
+          menampilkan semua sayap.
+        </p>
+
+        <div
+          id="wing-map"
+          class="c-wing-map"
+          role="group"
+          aria-label="Pilihan sayap galeri museum"
+        >
+          <button
+            type="button"
+            class="c-btn c-wing-btn"
+            data-wing-id="utara"
+            aria-pressed="false"
+          >
+            <span class="c-wing-name">Sayap Utara - Prasejarah</span>
+            <span class="c-wing-floor">Lantai 1</span>
+            <span class="c-wing-summary"
+              >Koleksi perkakas batu dan jejak hunian manusia purba
+              Nusantara.</span
+            >
+            <span class="c-wing-count">0 artefak</span>
+          </button>
+          <button
+            type="button"
+            class="c-btn c-wing-btn"
+            data-wing-id="barat"
+            aria-pressed="false"
+          >
+            <span class="c-wing-name">Sayap Barat - Nusantara Klasik</span>
+            <span class="c-wing-floor">Lantai 1</span>
+            <span class="c-wing-summary">
+              Arca batu, prasasti, dan perhiasan logam era kerajaan klasik.
+            </span>
+            <span class="c-wing-count">0 artefak</span>
+          </button>
+          <button
+            type="button"
+            class="c-btn c-wing-btn"
+            data-wing-id="tengah"
+            aria-pressed="false"
+          >
+            <span class="c-wing-name"
+              >Sayap Tengah - Maritim &amp; Rempah</span
+            >
+            <span class="c-wing-floor">Lantai 1</span>
+            <span class="c-wing-summary">
+              Peta niaga, manuskrip pelayaran, dan tenun jalur perdagangan.
+            </span>
+            <span class="c-wing-count">0 artefak</span>
+          </button>
+          <button
+            type="button"
+            class="c-btn c-wing-btn"
+            data-wing-id="timur"
+            aria-pressed="false"
+          >
+            <span class="c-wing-name">Sayap Timur - Kolonial &amp; Modern</span>
+            <span class="c-wing-floor">Lantai 2</span>
+            <span class="c-wing-summary">
+              Arsip cetak, instrumen ukur, dan tekstil abad ke-18 hingga ke-20.
+            </span>
+            <span class="c-wing-count">0 artefak</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="c-filter-section">
+        <h2 id="filter-heading">Filter Koleksi</h2>
+        <form id="filter-form" class="c-filter-form">
+          <fieldset class="c-filter-group">
+            <legend>Era Sejarah</legend>
+            <div class="c-filter-options">
+              <label for="era-all" class="c-filter-option">
+                <input
+                  type="radio"
+                  id="era-all"
+                  name="era"
+                  value="all"
+                  checked
+                >
+                <span>Semua Era</span>
+              </label>
+              <label for="era-prasejarah" class="c-filter-option">
+                <input
+                  type="radio"
+                  id="era-prasejarah"
+                  name="era"
+                  value="prasejarah"
+                >
+                <span>Prasejarah</span>
+              </label>
+              <label for="era-klasik" class="c-filter-option">
+                <input type="radio" id="era-klasik" name="era" value="klasik">
+                <span>Nusantara Klasik</span>
+              </label>
+              <label for="era-kolonial" class="c-filter-option">
+                <input
+                  type="radio"
+                  id="era-kolonial"
+                  name="era"
+                  value="kolonial"
+                >
+                <span>Kolonial &amp; Modern</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="c-filter-group">
+            <legend>Medium Artefak</legend>
+            <div class="c-filter-options">
+              <label for="medium-batu" class="c-filter-option">
+                <input
+                  type="checkbox"
+                  id="medium-batu"
+                  name="medium"
+                  value="batu"
+                >
+                <span>Batu</span>
+              </label>
+              <label for="medium-logam" class="c-filter-option">
+                <input
+                  type="checkbox"
+                  id="medium-logam"
+                  name="medium"
+                  value="logam"
+                >
+                <span>Logam</span>
+              </label>
+              <label for="medium-tekstil" class="c-filter-option">
+                <input
+                  type="checkbox"
+                  id="medium-tekstil"
+                  name="medium"
+                  value="tekstil"
+                >
+                <span>Tekstil</span>
+              </label>
+              <label for="medium-naskah" class="c-filter-option">
+                <input
+                  type="checkbox"
+                  id="medium-naskah"
+                  name="medium"
+                  value="naskah"
+                >
+                <span>Naskah</span>
+              </label>
+            </div>
+          </fieldset>
+        </form>
+      </section>
+
+      <div class="c-catalog-workspace">
+        <section class="c-catalog-section">
+          <h2 id="catalog-heading">Daftar Koleksi Artefak</h2>
+          <p id="results-status" class="c-results-status" aria-live="polite">
+            Memuat daftar koleksi...
+          </p>
+          <ul id="artifact-list" class="c-artifact-list"></ul>
+        </section>
+        <aside
+          id="artifact-detail"
+          class="c-detail-panel"
+          aria-labelledby="detail-title"
+          hidden
+        >
+          <div class="c-detail-header">
+            <h2 id="detail-title">Detail Artefak</h2>
+            <button
+              type="button"
+              id="close-detail-btn"
+              class="c-btn c-close-btn"
+              aria-label="Tutup panel detail artefak"
+            >
+              Tutup
+            </button>
+          </div>
+
+          <dl class="c-detail-meta">
+            <div class="c-detail-meta-row">
+              <dt>Sayap</dt>
+              <dd id="detail-wing">-</dd>
+            </div>
+            <div class="c-detail-meta-row">
+              <dt>Era</dt>
+              <dd id="detail-era">-</dd>
+            </div>
+            <div class="c-detail-meta-row">
+              <dt>Medium</dt>
+              <dd id="detail-medium">-</dd>
+            </div>
+            <div class="c-detail-meta-row">
+              <dt>Tahun</dt>
+              <dd id="detail-year">-</dd>
+            </div>
+            <div class="c-detail-meta-row">
+              <dt>Asal</dt>
+              <dd id="detail-origin">-</dd>
+            </div>
+          </dl>
+
+          <p id="detail-description" class="c-detail-description"></p>
+        </aside>
+      </div>
     </main>
     <script type="module" src="app.js"></script>
   </body>
